@@ -15,7 +15,7 @@ const board = `
     <section id="editor" class="panel">
       <div class="split"><label for="source">Your HTML</label><span id="score"></span></div>
       <textarea id="source" spellcheck="false" autocorrect="off" autocapitalize="off" maxlength="512"></textarea>
-      <p>Each element on the right shows which selectors match it. A row with just one letter wins.</p>
+      <p>The letters show which selectors match each element. A row with just one letter wins.</p>
       <p id="legend"><span class="a">A</span> First selector &nbsp; <span class="b">B</span> Second selector</p>
     </section>
     <section class="panel versus">

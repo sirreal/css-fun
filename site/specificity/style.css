@@ -17,3 +17,12 @@
 #tiles [aria-pressed=true]{background:var(--accent)}
 #tiles small{font:13px var(--mono)}
 @media(max-width:600px){#players{gap:10px 4px}.player{min-width:76px}.player svg{width:58px}.player code{font-size:12px}#tiles button{padding:7px;font-size:14px}}
+@media(max-width:600px){
+ #players{flex-wrap:nowrap;margin:10px 0}
+ .player{min-width:0}
+ .player svg{max-width:100%}
+ .player code{font-size:11px}
+ .player small{font-size:11px}
+ .duo{gap:8px}
+ .duo>div{padding:7px;gap:6px;font-size:14px}
+}

@@ -102,7 +102,7 @@ puzzle('specificity','Beat the rival rule within the specificity limit. If the r
     }
     const message=rank(value)>rank(level.limit)?'Over the limit. Try a lighter selector.':
       blocked?'The rival wins on a target. Check the order and specificity.':
-      extra?'You also dressed an unstarred player.':miss?'Still needed: '+miss+'.':'';
+      extra?'You also dressed an unstarred player.':miss?'Players left to dress · '+miss+'.':'';
     status(!message,message||'You won every target within the limit!',rank(value));
   }
   update();

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Fun · Six selector games</title>
+<meta name="description" content="Six games about CSS selectors. Play golf, program a drum machine, solve a mystery and more.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="home.css">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="face" fill="none" stroke-width="4"><path d="M-9-6v5M9-6v5M-6 5q6 8 12 0"/></g>
+  <path id="star" d="M0-10Q0 0 9 0 0 0 0 10 0 0-9 0 0 0 0-10Z" fill="white" stroke-width="2.5"/>
+</defs></svg>
+<main>
+  <header>
+    <div>
+      <h1>CSS <span>Fun</span><img src="icon.svg" width="50" height="50" alt=""></h1>
+      <p>Six games you play with CSS selectors.</p>
+    </div>
+    <aside><strong id="tally">0 / 43 solved</strong><div class="meter"></div></aside>
+  </header>
+  <section aria-label="Games">
+    <a class="card" href="selector-golf/index.html" data-count="9" style="--accent:#b2ed73">
+      <div class="art">
+        <svg viewBox="-155 -64 310 128" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <use href="#star" x="-105" y="-28"/><use href="#star" x="102" y="28"/>
+          <g class="toy"><ellipse cx="3" cy="37" rx="71" ry="12" fill="#77cd56"/><ellipse cx="26" cy="35" rx="20" ry="5" fill="currentColor"/><path d="M28 34V-47" stroke-width="5"/><path d="M28-46L76-31 28-16Z" fill="#ff684b"/><circle cx="-18" cy="9" r="27" fill="#fff"/><path d="M-37 16q3 8 11 9m-11-20h1m3-8h1m6-6h1" stroke="#b2b2c2"/><use href="#face" x="-13" y="8"/><path d="M-54 10h-28m32-12-21-7m25-3-7-8"/></g>
+        </svg>
+      </div>
+      <div class="copy">
+        <h2>Selector Golf</h2>
+        <p>Hit every target on two boards with one short selector.</p>
+        <div class="foot"><span class="count">0 / 9 solved</span><span class="play">Play <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a class="card" href="beat-selector/index.html" data-count="3" style="--accent:#ffbc56">
+      <div class="art">
+        <svg viewBox="-155 -64 310 128" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <use href="#star" x="113" y="-28"/><use href="#star" x="-110" y="28"/>
+          <g class="toy"><g transform="rotate(-8)"><rect x="-59" y="-22" width="118" height="67" rx="11" fill="#fa724e"/><path d="M-59-8H59V8H-59Z" fill="#fff4d4"/><path d="M-48 18v14m13-14v14m13-14v14m45-14v14m13-14v14m13-14v14"/><ellipse cy="-19" rx="59" ry="15" fill="#fff"/><use href="#face" y="24"/><path d="M-32-20l-30-29M16-23l30-24" stroke-width="6"/><circle cx="-32" cy="-20" r="5" fill="#fff"/><circle cx="16" cy="-23" r="5" fill="#fff"/></g><path d="M-73-6v-19l-13 4m162 13v-25l11-3"/><ellipse cx="-78" cy="-5" rx="6" ry="4" fill="currentColor"/><ellipse cx="71" cy="-8" rx="6" ry="4" fill="currentColor"/></g>
+        </svg>
+      </div>
+      <div class="copy">
+        <h2>Beat Selector</h2>
+        <p>Program a drum machine with CSS and match the rhythm.</p>
+        <div class="foot"><span class="count">0 / 3 solved</span><span class="play">Play <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a class="card" href="counterexample/index.html" data-count="8" style="--accent:#c7acff">
+      <div class="art">
+        <svg viewBox="-155 -64 310 128" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <use href="#star" x="-105" y="-28"/><use href="#star" x="102" y="28"/>
+          <g class="toy"><g transform="translate(-42 -3) rotate(-10)"><rect x="-31" y="-36" width="62" height="76" rx="9" fill="#fff"/><path d="M-16-19h33m-33 10H1"/><use href="#face" y="13"/></g><g transform="translate(43 1) rotate(12)"><rect x="-31" y="-37" width="62" height="76" rx="9" fill="#ffe35d"/><path d="M-16-19h33m-33 10H1"/><path d="M-10 7v6m20-6v6M-6 24q5-8 12 0"/></g><circle r="20" fill="currentColor"/><path d="M-9-4H9M-9 4H9M5-11-5 11" stroke="#fff"/></g>
+        </svg>
+      </div>
+      <div class="copy">
+        <h2>Counterexample</h2>
+        <p>Write tiny HTML fragments that make two selectors disagree.</p>
+        <div class="foot"><span class="count">0 / 8 solved</span><span class="play">Play <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a class="card" href="chain-reaction/index.html" data-count="7" style="--accent:#ff8c77">
+      <div class="art">
+        <svg viewBox="-155 -64 310 128" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <use href="#star" x="113" y="-28"/><use href="#star" x="-110" y="28"/>
+          <g class="toy"><path d="M-69 27l-15 10m19-22-24 2m32-19-12-7M63-24l9-18m5 21 14-7"/><g fill="#fff"><rect x="-54" y="-36" width="26" height="79" rx="5" transform="rotate(24 -41 3)"/><rect x="-6" y="-36" width="26" height="79" rx="5" transform="rotate(12 7 3)"/><rect x="46" y="-36" width="26" height="79" rx="5"/></g><path d="M-28 2l-25-10M-6 0l26 5M47 3h24"/><path d="M-14-45L-47 0h23l-9 31 39-49h-24Z" fill="#ffdf4b"/><path d="M59-18v1m0 16v1m-4 16v1m8 9v1M9-18v1m-6 38v1" stroke-width="6"/></g>
+        </svg>
+      </div>
+      <div class="copy">
+        <h2>Chain Reaction</h2>
+        <p>Clear the board in waves without touching the protected pieces.</p>
+        <div class="foot"><span class="count">0 / 7 solved</span><span class="play">Play <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a class="card" href="specificity/index.html" data-count="8" style="--accent:#ffabd1">
+      <div class="art">
+        <svg viewBox="-155 -64 310 128" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <use href="#star" x="-105" y="-28"/><use href="#star" x="102" y="28"/>
+          <g class="toy"><g transform="rotate(-7)"><path d="M-62-27l33 13L0-46l29 32 33-13-13 54-98 0Z" fill="#ffdc51"/><rect x="-50" y="26" width="100" height="16" rx="6" fill="#ffae34"/><circle cy="-45" r="8" fill="#fff"/><circle cx="-62" cy="-27" r="7" fill="#fff"/><circle cx="62" cy="-27" r="7" fill="#fff"/><use href="#face" y="5"/><path d="M-38 8h6m64 0h6" stroke="#fd7379" stroke-width="6"/></g></g>
+        </svg>
+      </div>
+      <div class="copy">
+        <h2>Specificity</h2>
+        <p>Win the cascade with the lowest possible specificity.</p>
+        <div class="foot"><span class="count">0 / 8 solved</span><span class="play">Play <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a class="card" href="guess-the-selector/index.html" data-count="8" style="--accent:#8dcfff">
+      <div class="art">
+        <svg viewBox="-155 -64 310 128" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <use href="#star" x="113" y="-28"/><use href="#star" x="-110" y="28"/>
+          <g class="toy"><g transform="rotate(-9)"><path d="M8 6l52 51" stroke-width="23"/><path d="M8 6l52 51" stroke-width="16" stroke="#ff8558"/><circle cx="-15" cy="-10" r="40" fill="#fff"/><circle cx="-15" cy="-10" r="31" fill="#c6efff"/><path d="M-26-20q0-12 13-12c15 0 16 17 6 20q-8 3-8 8m0 11v1" stroke-width="6"/><path d="M-70 11l-12 6m14 4-7 11M39-22l15-7m-10 17 18 2"/></g></g>
+        </svg>
+      </div>
+      <div class="copy">
+        <h2>Guess the Selector</h2>
+        <p>Change the elements to deduce a hidden selector.</p>
+        <div class="foot"><span class="count">0 / 8 solved</span><span class="play">Play <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+  </section>
+</main>
+<footer class="site-foot"><a href="https://sirre.al/">sirre.al</a><a href="https://spacefast.com/"><img src="spacefast.svg" width="196" height="16" alt="Made with Spacefast"></a><a href="https://github.com/sirreal/css-fun">GitHub ↗</a></footer>
+<script src="common.js"></script>
+<script>
+addEventListener('pageshow', () => {
+  let total = 0;
+  let solved = 0;
+  const meter = document.querySelector('.meter');
+  meter.replaceChildren();
+  for (const card of document.querySelectorAll('.card')) {
+    const scores = scoresFor(card.getAttribute('href').split('/')[0]);
+    const count = Number(card.dataset.count);
+    const done = Object.keys(scores).length;
+    card.querySelector('.count').textContent = done + ' / ' + count + ' solved';
+    const bar = meter.appendChild(document.createElement('div'));
+    bar.style.background = 'linear-gradient(to right,' + card.style.getPropertyValue('--accent') + ' ' + done/count*100 + '%,white 0)';
+    solved += done;
+    total += count;
+  }
+  document.querySelector('#tally').textContent = solved + ' / ' + total + ' solved';
+});
+</script>
+</html>
