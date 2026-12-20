@@ -11,6 +11,9 @@ test('home page links to six games and tracks progress', async ({page}) => {
   await expect(page.locator('#tally')).toHaveText('0 / 43 solved');
   await expect(page.locator('.card')).toHaveCount(6);
   async function checkPage() {
+    const home = page.getByRole('link',{name:'sirre.al',exact:true});
+    await expect(home).toBeVisible();
+    await expect(home).toHaveAttribute('href','https://sirre.al/');
     await expect(page.getByRole('link',{name:'Made with Spacefast'})).toHaveAttribute('href','https://spacefast.com/');
     for (const width of [320,375,768,958,1280]){
       await page.setViewportSize({width,height:820});

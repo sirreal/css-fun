@@ -125,7 +125,8 @@ small{font-size:10px}
 }
 .back{font-size:14px;color:inherit;text-decoration:none;font-weight:bold;display:inline-block;margin-bottom:20px}
 main{padding-top:28px}
-.badge{display:block;margin:30px auto 0;width:196px}
+.game-links{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:30px;font-size:14px;font-weight:bold}
+.game-links a{color:inherit}
 </style>
 <main>
 <a class="back" href="../index.html">← All games</a>
@@ -153,7 +154,10 @@ main{padding-top:28px}
 <p id="feedback" role="status"></p>
 </section>
 <footer><button id="reset">Reset loop</button><span id="best"></span></footer>
-<a class="badge" href="https://spacefast.com/"><img src="../spacefast.svg" alt="Made with Spacefast" width="196" height="16"></a>
+<div class="game-links">
+  <a href="https://sirre.al/">sirre.al</a>
+  <a href="https://spacefast.com/"><img src="../spacefast.svg" alt="Made with Spacefast" width="196" height="16"></a>
+</div>
 </main>
 <dialog id="info" aria-labelledby="title"><h2 id="title"></h2><div id="body"></div><form method="dialog" class="split"><button>Close</button><button type="button" id="show">Show selector</button></form></dialog>
 <script src="../common.js"></script>
