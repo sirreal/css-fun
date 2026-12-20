@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat Selector · CSS drum machine</title>
+<link rel="icon" href="../icon.svg">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202423;--paper:#f5f2e9;--muted:#64665f;--line:#cac9be;--orange:#ff6233;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+body{margin:0;background:#e8e6dd;color:var(--ink);font:16px/1.4 'Helvetica Neue',Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:clamp(20px,6vh,88px) 32px}
+h1,h2,p{margin:0}
+button,input{color:inherit;font:inherit}
+button{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:10px 14px;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover{filter:brightness(.94)}
+button:focus-visible,input:focus-visible{outline:3px solid #2876ba;outline-offset:2px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header,.flex,.split,nav,footer,label,.legend span{display:flex;align-items:center;gap:12px}
+header,.split,footer{justify-content:space-between}
+header{margin-bottom:24px}
+h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.05em;line-height:1.1;font-weight:800}
+#logo{width:1em;height:.82em;vertical-align:-.02em;margin-right:.2em;stroke:none}
+header button,footer button{background:transparent;border-color:#b8b9ae}
+header p{margin-top:8px;color:#4d514d}
+.machine{padding:26px;background:var(--paper);border:1px solid #b9bbb1;border-radius:20px;box-shadow:0 4px #c5c4bb,0 5px #abada3,0 14px 28px -15px #242e3450}
+.panel{background:#222927;border-radius:12px;color:#fffef3;padding:18px 20px;display:flex;align-items:center;gap:24px}
+small,.label,.stat,.legend,.side,footer{font:500 12px/1.4 var(--mono);letter-spacing:.02em}
+small,.label,.side{text-transform:uppercase}
+small{color:#bec6ba;letter-spacing:.1em}
+h2{letter-spacing:-.04em;font-size:24px}
+nav{gap:6px}
+.panel button{background:#37403e;border-color:#4c5452;border-radius:6px;height:40px;padding:0 10px}
+.panel button:hover{background:#46514d}
+.transport{margin-left:auto}
+#play{background:var(--orange);border-color:var(--orange);color:#151a19;padding:0 16px;min-width:100px}
+#play svg{fill:currentColor;stroke:none;width:16px}
+.switch{gap:0;background:#141a19;border-radius:7px;padding:3px}
+.switch button{background:transparent;border:0;height:34px;color:#c4cbc7;padding:0 13px}
+.switch [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+label{flex-direction:column;gap:2px;align-items:start}
+input[type=range]{width:100px;accent-color:#f7f2e7;margin:0;cursor:pointer}
+.row{display:grid;grid-template-columns:clamp(210px,23vw,258px) 1fr;align-items:center;gap:24px;padding:16px 0;border-bottom:1px solid var(--line)}
+#top{align-items:end;padding:22px 0 10px}
+.side{color:var(--muted);padding-bottom:4px}
+.steps{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px}
+.steps>*:nth-child(4n+5){margin-left:5px}
+.steps>*:nth-child(4n){margin-right:2px}
+#tags{text-align:center;color:#535852;font:600 clamp(11px,1.3vw,15px) var(--mono)}
+#tags span:before{content:attr(data-step);display:block;font-size:10px;color:#777c74;margin-bottom:5px}
+#tags span:after{content:'';display:block;height:4px;border-radius:2px;background:#d8d8ce;margin:7px 2px 0}
+#tags .on:after{background:#ed4e20}
+.pad{position:relative;display:grid;place-items:center;background:linear-gradient(#e8e7de,#e3e3da);height:68px;border-radius:7px;border:1px solid #cfcec4;box-shadow:0 2px #c4c4b9,inset 0 2px #ffffff70}
+.pad:before{content:'';width:6px;height:6px;background:#c8c9be;border-radius:50%}
+.want{border:2px solid var(--tone);background:var(--pale);box-shadow:0 2px var(--edge)}
+.want:before{background:transparent;border:2px solid var(--edge);width:9px;height:9px}
+.hit{background:var(--tone);box-shadow:0 2px var(--edge),inset 0 1px #ffffff50}
+.hit:before{background:#242927;border:0}
+.extra{border:2px solid #be2345;background:#ffd8dd}
+.extra:before{content:'×';background:transparent;width:auto;height:auto;font:bold 20px Arial;color:#aa1132}
+.track{font-weight:bold;font-size:17px;gap:6px;letter-spacing:-.02em}
+.track svg{color:var(--edge);width:24px;height:24px}
+.stat{font-size:12px;color:#50554e;letter-spacing:0}
+.editor{display:flex;gap:6px;margin-top:7px}
+.editor input{width:0;flex:auto;border:1px solid #babdb1;background:#fffef8;padding:8px;border-radius:6px;font:15px var(--mono)}
+.editor input[aria-invalid=true]{border-color:#c12849}
+.editor button{padding:7px 9px;color:#50554e}
+.legend{font-size:12px;letter-spacing:0;color:#555951;flex-wrap:wrap}
+.legend span{gap:6px}
+.legend i{display:grid;place-items:center;width:13px;height:13px;border:2px solid;border-radius:4px}
+.legend .fill{background:currentColor}
+.legend .miss{color:#be2345;font-style:normal;border:0;font-size:19px}
+.summary{margin-top:20px;flex-wrap:wrap}
+#score{font:600 14px var(--mono)}
+#advance{background:var(--ink);color:white;border:0}
+[hidden]{display:none!important}
+#feedback{font-size:15px;margin-top:14px}
+footer{margin-top:22px;color:var(--muted);font-size:11px;flex-wrap:wrap}
+footer button{font:600 13px Arial;padding:8px 12px}
+dialog{background:var(--paper);color:var(--ink);border:0;border-radius:16px;padding:26px;width:min(430px,92%);box-shadow:0 14px 48px #13171544}
+dialog::backdrop{background:#10181580}
+dialog p{margin:14px 0}
+dialog button{background:var(--ink);color:white}
+code{font:600 15px var(--mono)}
+@media(max-width:880px){
+.panel{gap:12px;flex-wrap:wrap}
+.transport{order:3;width:100%;justify-content:space-between}
+nav{margin-left:auto}
+.row{grid-template-columns:1fr;gap:12px}
+.controls{display:grid;grid-template-columns:minmax(162px,32%) 1fr;align-items:center;gap:14px}
+.editor{margin:0}
+.pad{height:46px}
+.side{display:none}
+#tags{font-size:clamp(11px,1.85vw,15px)}
+}
+@media(max-width:580px){
+main{padding:22px 10px}
+.machine{padding:12px;border-radius:14px}
+header{gap:8px;margin:0 4px 16px;align-items:start;position:relative}
+h1{font-size:clamp(28px,8vw,40px)}
+header p{font-size:14px}
+#help{position:absolute;right:0;top:0;padding:6px}
+#help span{display:none}
+.panel{padding:12px;gap:10px}
+.panel h2{font-size:20px}
+.panel button{padding:0 7px;height:34px;font-size:13px}
+#play{min-width:36px;padding:0 9px}
+#play span{display:none}
+.switch button{height:28px}
+input[type=range]{width:64px}
+small{font-size:10px}
+.controls{display:block}
+.editor{margin-top:4px}
+.editor input{font-size:16px}
+.row{padding:12px 0}
+.steps{gap:3px}
+.steps>*:nth-child(4n+5){margin-left:2px}
+.steps>*:nth-child(4n){margin-right:0}
+.pad{height:38px;border-radius:4px}
+.want:before{width:5px;height:5px}
+#tags{font-size:13px}
+.angle{display:none}
+#top{padding:12px 0 8px}
+.transport,.legend{gap:6px}
+.summary{margin-top:16px}
+}
+.back{font-size:14px;color:inherit;text-decoration:none;font-weight:bold;display:inline-block;margin-bottom:20px}
+main{padding-top:28px}
+.badge{display:block;margin:30px auto 0;width:196px}
+</style>
+<main>
+<a class="back" href="../index.html">← All games</a>
+<header>
+<div><h1><svg id="logo" viewBox="0 0 52 44" aria-hidden="true"><rect y="16" width="14" height="28" rx="3" fill="#fa6030"/><rect x="18" width="14" height="44" rx="3" fill="#1b9a8a"/><rect x="36" y="7" width="14" height="37" rx="3" fill="#e8aa14"/></svg>Beat Selector</h1>
+<p>Write a CSS selector for each drum. Fill every ring and leave the other steps silent.</p></div>
+<button id="help" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.1"/></svg><span>How to play</span></button>
+</header>
+<section class="machine" aria-label="Sequencer">
+<div class="panel">
+<div><small id="number"></small><h2 id="name"></h2></div>
+<nav><button id="prev" aria-label="Previous loop"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button id="next" aria-label="Next loop"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></nav>
+<div class="transport flex">
+<label><small><output id="bpm">104</output> BPM</small><input id="tempo" aria-label="Tempo" type="range" min="60" max="160" value="104"></label>
+<div class="switch flex"><button id="target" aria-pressed="false">Target</button><button id="mine" aria-pressed="true">Yours</button></div>
+<button id="play" aria-label="Play"><svg viewBox="0 0 16 16"><path d="M2 1L15 8 2 15Z"/></svg><span>Play</span></button>
+</div>
+</div>
+<div class="row" id="top"><div class="side">CSS selectors</div><div class="steps" id="tags"></div></div>
+<div id="rows"></div>
+<div class="summary split">
+<div class="legend flex"><span><i></i>Needed</span><span><i class="fill"></i>Matched</span><span><i class="miss">×</i>Extra</span></div>
+<div class="flex"><span id="score"></span><button id="advance" hidden>Next loop →</button></div>
+</div>
+<p id="feedback" role="status"></p>
+</section>
+<footer><button id="reset">Reset loop</button><span id="best"></span></footer>
+<a class="badge" href="https://spacefast.com/"><img src="../spacefast.svg" alt="Made with Spacefast" width="196" height="16"></a>
+</main>
+<dialog id="info" aria-labelledby="title"><h2 id="title"></h2><div id="body"></div><form method="dialog" class="split"><button>Close</button><button type="button" id="show">Show selector</button></form></dialog>
+<script src="../common.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const drums=['Kick','Snare','Hi-hat'];
+const palettes=[['#ff703e','#ffede2','#bc4320'],['#47c5ac','#def5eb','#117e70'],['#ffc543','#fff4d3','#99650a']];
+const icons=['<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M6 18l-2 3m14-3 2 3"/>','<rect x="3" y="9" width="18" height="10" rx="2"/><path d="M7 9v10m10-10v10M3 3l10 4m8-4-5 2"/>','<path d="M12 3v18M3 10l9-3 9 3H3zm0 4h18m-12 7h6"/>'];
+const loops=[
+  {name:'Four on the Floor',tags:'biiisiiibiiisiii',start:['b','s',''],
+   beats:[[1,5,9,13],[5,13],[3,7,11,15]],
+   answers:['b,s','s',':nth-child(4n+3)'],
+   hints:['Keep b and add the snare steps with a comma.','The snare plays on every s.','Start on step 3 and repeat every 4 steps. Try :nth-child(An+B), where A is the interval and B is the start.']},
+  {name:'Double Take',tags:'biiibiiibiiibiii',start:['','',''],
+   beats:[[1,2,5,6,9,10,13,14],[5,13],[2,4,6,8,10,12,14,16]],
+   answers:['b,b+i',':nth-child(8n+5)',':nth-child(2n)'],
+   hints:['Play every b and the i immediately after it. The + combinator selects the next sibling.','The first hit is on 5. The next is 8 steps later.','Select every even step. Can you express even in two characters?']},
+  {name:'Anticipation',tags:'ibiiibiiibibiiib',start:['','',''],
+   beats:[[1,5,9,11,15],[3,7,11,13],[4,5,8,9,14,15]],
+   answers:[':has(+b)','b+i','i+i'],
+   hints:['Select the step just before each b. Use + inside :has().','Select each i that immediately follows a b. Step 16 has no next sibling.','Listen for consecutive i elements. Skip the first i in each run.']}
+];
+const size=s=>new TextEncoder().encode(s).length;
+const cost=inputs=>inputs.reduce((sum,s)=>sum+size(s),0);
+const drafts=loops.map(l=>l.start.slice());
+const best=loops.map((l,i)=>scoresFor('beat-selector')[i] ?? null);
+const bar=document.createElement('div');
+let index=0,loop,tracks,correct=false;
+function load(i){
+  index=(i+loops.length)%loops.length;
+  loop=loops[index];
+  $('name').textContent=loop.name;
+  $('number').textContent='Loop 0'+(index+1)+' / 03';
+  bar.replaceChildren();
+  $('tags').replaceChildren();
+  for(const [j,tag] of [...loop.tags].entries()){
+    bar.append(document.createElement(tag));
+    const el=document.createElement('span');
+    el.dataset.step=j+1;
+    el.innerHTML='<b class="angle">&lt;</b>'+tag+'<b class="angle">&gt;</b>';
+    $('tags').append(el);
+  }
+  $('rows').replaceChildren();
+  tracks=drums.map((drum,k)=>{
+    const row=document.createElement('div');
+    row.className='row';
+    ['tone','pale','edge'].forEach((key,j)=>row.style.setProperty('--'+key,palettes[k][j]));
+    row.innerHTML='<div class="controls"><div class="split"><div class="track flex"><svg viewBox="0 0 24 24">'+icons[k]+'</svg>'+drum+'</div><span class="stat"></span></div><div class="editor"><input aria-label="'+drum+' selector" aria-describedby="desc'+k+'" placeholder="selector" maxlength="128" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"><button aria-label="'+drum+' hint">Hint</button></div></div><div class="steps" id="desc'+k+'" role="img"></div>';
+    const input=row.querySelector('input');
+    input.value=drafts[index][k];
+    input.oninput=()=>{drafts[index][k]=input.value;update()};
+    row.querySelector('button').onclick=()=>hint(k);
+    const grid=row.querySelector('.steps');
+    const pads=Array.from(bar.children,()=>grid.appendChild(document.createElement('div')));
+    $('rows').append(row);
+    return {input,grid,pads,stat:row.querySelector('.stat'),hits:new Set(),goal:new Set(loop.beats[k])};
+  });
+  update();
+}
+function update(){
+  let errors=0,invalid=false;
+  tracks.forEach(({input,grid,pads,stat,hits,goal})=>{
+    hits.clear();
+    let bad=false;
+    if(input.value.trim()){
+      try{
+        const matches=new Set(bar.querySelectorAll(input.value));
+        Array.from(bar.children).forEach((node,j)=>{if(matches.has(node))hits.add(j+1)});
+      }catch{bad=invalid=true}
+    }
+    input.setAttribute('aria-invalid',bad);
+    let right=0;
+    pads.forEach((pad,j)=>{
+      const want=goal.has(j+1),hit=hits.has(j+1);
+      if(want&&hit)right++;
+      if(want!==hit)errors++;
+      pad.className='pad'+(want?' want':'')+(hit?want?' hit':' extra':'');
+    });
+    grid.setAttribute('aria-label','Target steps '+[...goal].join(', ')+'. Selected '+([...hits].join(', ')||'none'));
+    stat.textContent=bad?'Invalid CSS':right+'/'+goal.size+(hits.size>right?' · +'+(hits.size-right):right===goal.size?' ✓':'');
+  });
+  correct=!errors&&!invalid;
+  const bytes=cost(drafts[index]),par=cost(loop.answers);
+  $('score').textContent=bytes+' B / Par '+par+' B';
+  $('advance').hidden=!correct;
+  $('advance').textContent=index===loops.length-1?'Scorecard':'Next loop →';
+  if(correct&&(!best[index]||bytes<best[index])){
+    recordWin('beat-selector', index, bytes);
+    best[index]=bytes;
+
+  }
+  $('best').textContent='Solved '+best.filter(Boolean).length+'/3'+(best[index]?' · Best '+best[index]+' B':'');
+  $('feedback').textContent=invalid?'Check the selector marked Invalid CSS.':correct?
+    'Loop matched! '+(bytes===par?'On par.':Math.abs(bytes-par)+(Math.abs(bytes-par)===1?" byte ":" bytes ")+(bytes<par?'under':'over')+' par.'):
+    index===0&&tracks[0].input.value==='b'?'Try b,s on the kick to play both tags. Then add the hi-hat.':
+    errors+' '+(errors===1?'step differs.':'steps differ.')+' Switch between Target and Yours while playing.';
+}
+function popup(title,html){
+  $('title').textContent=title;
+  $('body').innerHTML=html;
+  $('show').hidden=true;
+  $('info').showModal();
+}
+function hint(k){
+  popup(drums[k],'<p>'+loop.hints[k]+'</p><p>Steps '+loop.beats[k].join(', ')+'</p>');
+  $('show').hidden=false;
+  $('show').onclick=()=>{
+    const code=document.createElement('code');
+    code.textContent=loop.answers[k];
+    $('body').appendChild(document.createElement('p')).append(code);
+    $('show').hidden=true;
+  };
+}
+$('help').onclick=()=>popup('How to play','<p>All three drums use the same 16 empty sibling elements in a div. The letters above the pads are their tag names. Each selector plays its matching steps.</p><p>Try <code>b</code> for every b, <code>b+i</code> for an i after a b, or <code>:nth-child(odd)</code> for odd steps. Separate alternatives with commas.</p><p>Press Play and switch between the target beat and yours. Edits take effect as you type. A match solves the loop at any length.</p><p>Par counts UTF-8 bytes in one solution. Shorter is better. Best scores stay in this browser when storage is available.</p>');
+$('reset').onclick=()=>{drafts[index]=loop.start.slice();load(index)};
+$('prev').onclick=()=>load(index-1);
+$('next').onclick=()=>load(index+1);
+$('advance').onclick=()=>{
+  if(index<loops.length-1)return load(index+1);
+  popup('Scorecard',loops.map((l,i)=>'<p>'+l.name+' · '+(best[i]?best[i]+' B':'Unsolved')+' / Par '+cost(l.answers)+' B</p>').join('')+
+  (best.every(Boolean)?'<p><strong>Total '+best.reduce((a,b)=>a+b)+' B / Par '+loops.reduce((n,l)=>n+cost(l.answers),0)+' B</strong></p>':''));
+};
+let audio,noise,bus,timer,nextTime,step,frame,reference=false;
+function drum(k,time){
+  const env=audio.createGain();
+  env.connect(bus);
+  const source=k?audio.createBufferSource():audio.createOscillator();
+  const duration=[.28,.14,.05][k];
+  if(k){
+    source.buffer=noise;
+    const filter=audio.createBiquadFilter();
+    filter.type=k===1?'bandpass':'highpass';
+    filter.frequency.value=k===1?1700:7300;
+    source.connect(filter).connect(env);
+  }else{
+    source.frequency.setValueAtTime(145,time);
+    source.frequency.exponentialRampToValueAtTime(46,time+.07);
+    source.connect(env);
+  }
+  env.gain.setValueAtTime([.75,.55,.24][k],time);
+  env.gain.exponentialRampToValueAtTime(.0001,time+duration);
+  source.start(time);
+  source.stop(time+duration);
+}
+function tick(){
+  const now=audio.currentTime;
+  if(nextTime<now-.05)nextTime=now;
+  while(nextTime<now+.07){
+    const beat=step;
+    tracks.forEach((t,k)=>{if((reference?t.goal:t.hits).has(beat+1))drum(k,nextTime)});
+    frame=setTimeout(()=>Array.from($('tags').children).forEach((el,i)=>el.classList.toggle('on',i===beat)),Math.max(0,(nextTime-now)*1000));
+    nextTime+=15/Number($('tempo').value);
+    step=(step+1)%16;
+  }
+}
+function transport(playing){
+  $('play').setAttribute('aria-label',playing?'Stop':'Play');
+  $('play').querySelector('span').textContent=playing?'Stop':'Play';
+  $('play').querySelector('path').setAttribute('d',playing?'M2 2H14V14H2Z':'M2 1L15 8 2 15Z');
+}
+function stop(){
+  clearInterval(timer);clearTimeout(frame);timer=null;
+  if(bus)bus.disconnect();
+  for(const tag of $('tags').children)tag.classList.remove('on');
+  transport(false);
+}
+$('play').onclick=async()=>{
+  if(timer)return stop();
+  try{
+    if(!audio){
+      audio=new AudioContext();
+      noise=audio.createBuffer(1,Math.ceil(audio.sampleRate*.2),audio.sampleRate);
+      const data=noise.getChannelData(0);
+      for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+    }
+    await audio.resume();
+    if(timer)return;
+    bus=audio.createGain();
+    bus.gain.value=.6;
+    bus.connect(audio.destination);
+    step=0;nextTime=audio.currentTime+.02;
+    transport(true);
+    timer=setInterval(tick,20);
+    tick();
+  }catch{stop();$('feedback').textContent='Audio unavailable. You can still solve the patterns visually.'}
+};
+for(const id of ['target','mine'])$(id).onclick=()=>{
+  reference=id==='target';
+  for(const name of ['target','mine'])$(name).setAttribute('aria-pressed',name===id);
+};
+$('tempo').oninput=()=>$('bpm').textContent=$('tempo').value;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+load(0);
+</script>
+</html>

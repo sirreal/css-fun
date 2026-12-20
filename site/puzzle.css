@@ -1,0 +1,19 @@
+#game{display:grid;gap:20px}
+.rule{font-size:clamp(16px,1.7vw,19px);max-width:780px}
+.round-nav,.round-bar,.actions,.controls,.split{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.round-bar,.split{justify-content:space-between}
+.round-nav{gap:8px}
+.round-nav button{padding:7px 11px}
+.round-nav [aria-current]{background:var(--accent)}
+.round-nav .done:after{content:'✓';font-size:11px;vertical-align:top}
+.kicker{font:700 13px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.round-bar h2{font-size:24px;letter-spacing:-.035em}
+#tip{background:#fff8cf;padding:16px;border-radius:12px;border:2px solid}
+#tip code{display:block;font-weight:bold;overflow-wrap:anywhere}
+#tip button{margin-block:8px}
+#status{font-weight:bold;flex:1;min-width:180px}
+#game.won #status{color:#166445}
+.controls{justify-content:space-between}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.duo>*{min-width:0}
+@media(max-width:680px){.duo{grid-template-columns:1fr}.round-nav{gap:5px}.round-nav button{padding:7px 8px}.round-nav .done:after{display:none}.round-nav .done{border-bottom-color:#209255}#game{gap:16px}}

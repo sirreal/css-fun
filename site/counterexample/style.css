@@ -1,0 +1,14 @@
+#editor label,.versus h3{display:block;font-size:18px;font-weight:bold}
+#editor{display:flex;flex-direction:column;gap:14px}
+#source{background:#242130;color:#fff2cf;resize:vertical;width:100%;font-size:18px;line-height:1.6;min-height:116px}
+#score{font:600 13px var(--mono)}
+#legend{font-size:14px}
+#legend span,.key{padding:3px 7px;border:1.5px solid;border-radius:6px;font-weight:750}
+.a{background:var(--accent)}.b{background:#98e4ff}
+.versus{display:grid;gap:12px;align-content:start}
+.versus h3{font:700 clamp(16px,1.7vw,19px) var(--mono);overflow-wrap:anywhere}
+#nodes{max-height:286px;overflow:auto;display:grid;gap:5px;font:15px/1.5 var(--mono)}
+.node{display:grid;grid-template-columns:minmax(0,1fr) 28px 28px;gap:4px;align-items:center;border-bottom:1px solid #d8d4e0;padding:5px}
+.node.diff{background:#fff5bc;border-radius:6px}
+.node code{overflow-wrap:anywhere}
+.node span{text-align:center;border-radius:5px}

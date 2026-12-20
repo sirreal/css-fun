@@ -1,0 +1,19 @@
+#players,#tiles{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.player{display:grid;justify-items:center;gap:4px;flex:1;min-width:95px;text-align:center}
+.player span{font-size:24px;line-height:1}
+.player svg{width:min(100%,90px)}
+.player code{font-size:14px;overflow-wrap:anywhere;max-width:100%}
+.player small{font-weight:700}
+.jersey{fill:white}
+[data-owner=you] .jersey{fill:var(--accent)}
+[data-owner=rival] .jersey{fill:#88befa}
+.duo>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:bold;border:2px solid;padding:12px;border-radius:10px}
+.opponent{background:#c3e0ff}
+.you{background:#ffd3e8}
+.duo b,#budget{font:700 15px var(--mono);white-space:pre;margin-left:auto}
+.duo code{overflow-wrap:anywhere}
+#tiles{justify-content:flex-start}
+#tiles button{display:grid;gap:6px;justify-items:center;padding:8px 12px}
+#tiles [aria-pressed=true]{background:var(--accent)}
+#tiles small{font:13px var(--mono)}
+@media(max-width:600px){#players{gap:10px 4px}.player{min-width:76px}.player svg{width:58px}.player code{font-size:12px}#tiles button{padding:7px;font-size:14px}}
