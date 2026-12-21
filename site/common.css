@@ -20,4 +20,5 @@ code,input,textarea,pre{font-family:var(--mono)}
 .game-head h1{font-size:clamp(32px,4.2vw,48px);letter-spacing:-.055em;line-height:1.05}
 .site-foot{display:flex;align-items:center;justify-content:center;padding:42px 0 26px;flex-wrap:wrap;gap:16px;font-size:14px;font-weight:bold}
 .site-foot img{display:block}
+.github{display:inline-flex;align-items:center;gap:5px;min-height:2rem}
 @media(max-width:580px){.game-head{padding:20px 0 14px;gap:16px}.game-head h1{width:100%}.game-head .button{padding:6px 10px;font-size:14px}}

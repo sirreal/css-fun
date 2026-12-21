@@ -17,6 +17,8 @@ test('home page links to six games and tracks progress', async ({page}) => {
     const github = page.locator('footer').getByRole('link',{name:'GitHub'});
     await expect(github).toBeVisible();
     await expect(github).toHaveAttribute('href','https://github.com/sirreal/css-fun');
+    await expect(github).toHaveText('GitHub');
+    await expect(github.locator('img[aria-hidden=true]')).toHaveJSProperty('naturalWidth',16);
     await expect(page.getByRole('link',{name:'Made with Spacefast'})).toHaveAttribute('href','https://spacefast.com/');
     for (const width of [320,375,768,958,1280]){
       await page.setViewportSize({width,height:820});
