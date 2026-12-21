@@ -18,7 +18,6 @@ code,input,textarea,pre{font-family:var(--mono)}
 .game-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:34px 0 18px}
 .game-head .button{display:flex;align-items:center;gap:9px;background:var(--accent)}
 .game-head h1{font-size:clamp(32px,4.2vw,48px);letter-spacing:-.055em;line-height:1.05}
-.site-foot{display:flex;align-items:center;justify-content:center;padding:42px 0 26px}
-.game-links{flex-direction:column;gap:12px;font-size:14px;font-weight:bold}
-.site-foot svg{display:block;width:196px;height:auto;stroke:none}
+.site-foot{display:flex;align-items:center;justify-content:center;padding:42px 0 26px;flex-wrap:wrap;gap:16px;font-size:14px;font-weight:bold}
+.site-foot img{display:block}
 @media(max-width:580px){.game-head{padding:20px 0 14px;gap:16px}.game-head h1{width:100%}.game-head .button{padding:6px 10px;font-size:14px}}
